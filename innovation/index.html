@@ -1,0 +1,173 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InnovationScout AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="workspace">
+      <aside class="sidebar" aria-label="Project overview">
+        <div class="brand">
+          <div class="brand-mark">IS</div>
+          <div>
+            <h1>InnovationScout AI</h1>
+            <p>Student idea intelligence lab</p>
+          </div>
+        </div>
+
+        <div class="score-card">
+          <span class="label">Demo readiness</span>
+          <strong id="readinessScore">92%</strong>
+          <div class="meter"><span></span></div>
+          <p>Built for idea validation, research direction, and college project pitching.</p>
+        </div>
+
+        <nav class="side-nav" aria-label="Analysis sections">
+          <a href="#overview" class="active">Overview</a>
+          <a href="#similarity">Similarity</a>
+          <a href="#research">Research</a>
+          <a href="#roadmap">Roadmap</a>
+          <a href="#market">Market</a>
+          <a href="#swot">SWOT</a>
+        </nav>
+      </aside>
+
+      <section class="main-panel">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">AI-powered mini project</p>
+            <h2>Validate any student innovation idea in minutes.</h2>
+          </div>
+          <button class="ghost-button" id="loadSampleBtn" type="button">Load sample</button>
+        </header>
+
+        <section class="idea-input" id="overview">
+          <div class="input-head">
+            <div>
+              <h3>Submit your idea</h3>
+              <p>Describe the problem, users, and solution. The prototype generates a full innovation report.</p>
+            </div>
+            <span class="status-pill" id="statusPill">Ready</span>
+          </div>
+
+          <textarea id="ideaText" aria-label="Idea description" placeholder="Example: An AI tool that helps farmers detect crop disease from leaf photos and suggests low-cost treatment plans..."></textarea>
+
+          <div class="controls">
+            <label>
+              Domain
+              <select id="domainSelect">
+                <option>Education</option>
+                <option>Healthcare</option>
+                <option>Agriculture</option>
+                <option>FinTech</option>
+                <option>Environment</option>
+                <option>Smart Cities</option>
+              </select>
+            </label>
+            <label>
+              Team skill level
+              <select id="skillSelect">
+                <option>Beginner</option>
+                <option selected>Intermediate</option>
+                <option>Advanced</option>
+              </select>
+            </label>
+            <button id="analyzeBtn" type="button">Analyze idea</button>
+          </div>
+        </section>
+
+        <section class="insight-grid" aria-live="polite">
+          <article class="panel metric-panel">
+            <span class="panel-label">Novelty score</span>
+            <strong id="noveltyScore">--</strong>
+            <p id="noveltyText">Submit an idea to estimate uniqueness.</p>
+          </article>
+          <article class="panel metric-panel">
+            <span class="panel-label">Feasibility</span>
+            <strong id="feasibilityScore">--</strong>
+            <p id="feasibilityText">Technical and time feasibility appears here.</p>
+          </article>
+          <article class="panel metric-panel">
+            <span class="panel-label">Market potential</span>
+            <strong id="marketScore">--</strong>
+            <p id="marketText">Audience and adoption estimate appears here.</p>
+          </article>
+        </section>
+
+        <section class="two-column">
+          <article class="panel" id="similarity">
+            <div class="panel-title">
+              <h3>Similar idea scan</h3>
+              <span id="matchBadge">Waiting</span>
+            </div>
+            <div id="similarIdeas" class="stack-list empty-state">No scan yet.</div>
+          </article>
+
+          <article class="panel" id="research">
+            <div class="panel-title">
+              <h3>Research papers</h3>
+              <span>Suggested</span>
+            </div>
+            <div id="paperList" class="stack-list empty-state">Papers will appear after analysis.</div>
+          </article>
+        </section>
+
+        <section class="two-column">
+          <article class="panel">
+            <div class="panel-title">
+              <h3>Improvement suggestions</h3>
+              <span>AI notes</span>
+            </div>
+            <ul id="improvementList" class="check-list">
+              <li>Add your idea to generate recommendations.</li>
+            </ul>
+          </article>
+
+          <article class="panel">
+            <div class="panel-title">
+              <h3>Patent search hints</h3>
+              <span>Keywords</span>
+            </div>
+            <div id="patentList" class="tag-cloud">
+              <span>prior art</span>
+              <span>claims</span>
+              <span>prototype</span>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel" id="roadmap">
+          <div class="panel-title">
+            <h3>Project roadmap</h3>
+            <span>8 weeks</span>
+          </div>
+          <div id="roadmapList" class="timeline"></div>
+        </section>
+
+        <section class="two-column">
+          <article class="panel" id="market">
+            <div class="panel-title">
+              <h3>Startup and market analysis</h3>
+              <span>Pitch ready</span>
+            </div>
+            <div id="marketAnalysis" class="rich-text">Run analysis to get customers, revenue ideas, competitors, and launch strategy.</div>
+          </article>
+
+          <article class="panel" id="swot">
+            <div class="panel-title">
+              <h3>SWOT analysis</h3>
+              <span>Strategy</span>
+            </div>
+            <div id="swotGrid" class="swot-grid"></div>
+          </article>
+        </section>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
